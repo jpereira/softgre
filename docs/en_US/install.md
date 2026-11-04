@@ -100,7 +100,8 @@ vi /etc/softgred/softgred.conf
 /etc/init.d/softgred start
 ```
 
-`/etc/init.d/softgred reload` sends `SIGHUP` (log reopen). The log is
+`/etc/init.d/softgred reload` restarts the daemon only if `softgred.conf` changed (`SIGHUP` just
+reopens the log, the config is not re-read). The log is
 `/var/log/softgred.log`, which lives in RAM on OpenWrt; point `log-file` to persistent storage
 if you need it across reboots. `docker/test.openwrt.sh` validates this build (see
 [Development](development.md)).
