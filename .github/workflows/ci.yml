@@ -24,6 +24,8 @@ jobs:
           dockerfile=docker/Dockerfile.test
           test -f "$dockerfile" || dockerfile=Dockerfile.test
           docker build -f "$dockerfile" -t softgre-test .
+      - name: Lower ASLR entropy for ASan
+        run: sudo sysctl -w vm.mmap_rnd_bits=28
       - name: GCC, Clang, sanitizers, installation and distribution
         run: docker run --rm softgre-test scripts/check-linux.sh
       - name: Real GRE, VLAN, firewall and API integration
